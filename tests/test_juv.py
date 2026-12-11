@@ -1394,3 +1394,33 @@ requires-python = ">=3.8"
 [options]
 exclude-newer = "2025-01-01T02:00:00Z"
 """)
+
+
+def test_run_setup_writes_valid_notebook_with_lockfile(
+    tmp_path: pathlib.Path,
+) -> None:
+    import importlib.util
+    import json
+
+    import juv
+
+    spec = importlib.util.spec_from_file_location(
+        "juv_static_setup",
+        pathlib.Path(juv.__file__).parent / "static" / "setup.py",
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    setup = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(setup)
+
+    notebook = tmp_path / "test.ipynb"
+    write_ipynb(new_notebook(cells=[new_code_cell("print('hi')")]), notebook)
+    lockfile = tmp_path / "uv.lock"
+    lockfile.write_text("version = 1\n", encoding="utf-8")
+
+    setup.write_notebook_lockfile_contents_and_delete(str(notebook), str(lockfile))
+
+    contents = notebook.read_text(encoding="utf-8")
+    assert contents.endswith("}\n")
+    assert json.loads(contents)["metadata"]["uv.lock"] == "version = 1\n"
+    assert not lockfile.exists()

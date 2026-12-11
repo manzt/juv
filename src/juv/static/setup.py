@@ -52,7 +52,7 @@ def write_notebook_lockfile_contents_and_delete(  # noqa: D103
 
     with notebook_path.open(mode="w", encoding="utf-8") as f:
         json.dump(nb, f, ensure_ascii=False, indent=1)
-        f.write("\\n")
+        f.write("\n")
 
     # delete the lock file
     lockfile_path.unlink(missing_ok=True)
