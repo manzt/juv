@@ -1,3 +1,15 @@
+## 0.5.1
+
+Released on 2026-12-18.
+
+### Bug fixes
+
+- Fix `juv run` writing a literal `\n` at the end of locked notebooks, which made them invalid JSON ([#108](https://github.com/manzt/juv/pull/108))
+
+### Contributors
+
+- [@flolbr](https://github.com/flolbr)
+
 ## 0.5.0
 
 Released on 2026-03-30.

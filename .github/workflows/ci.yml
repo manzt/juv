@@ -11,7 +11,7 @@ on:
 jobs:
 
   Lint:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
